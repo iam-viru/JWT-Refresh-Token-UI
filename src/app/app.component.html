@@ -1,0 +1,10 @@
+<nav class="navbar" *ngIf="isLoggedIn$ | async as token">
+  <a routerLink="/dashboard">Dashboard</a>
+  <span *ngIf="user$ | async as user">
+    | Logged in as {{ user.userName }} ({{ user.email }})
+  </span>
+</nav>
+
+<div class="container">
+  <router-outlet></router-outlet>
+</div>

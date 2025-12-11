@@ -1,0 +1,22 @@
+<h1>Login</h1>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+  <label>
+    Username or Email
+    <input formControlName="userNameOrEmail" />
+  </label>
+
+  <label>
+    Password
+    <input type="password" formControlName="password" />
+  </label>
+
+  <button type="submit">Login</button>
+
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <p class="switch">
+    Don't have an account?
+    <a routerLink="/register">Register here</a>
+  </p>
+</form>

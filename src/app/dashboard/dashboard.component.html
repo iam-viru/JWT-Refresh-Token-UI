@@ -1,0 +1,12 @@
+<section class="dashboard" *ngIf="user$ | async as user; else loading">
+  <h1>Dashboard</h1>
+  <div class="card">
+    <h2>Welcome, {{ user.userName }}!</h2>
+    <p>Email: {{ user.email }}</p>
+  </div>
+  <button (click)="logout()">Logout</button>
+</section>
+
+<ng-template #loading>
+  <p>Loading your profile...</p>
+</ng-template>

@@ -1,0 +1,27 @@
+<h1>Register</h1>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+  <label>
+    Username
+    <input formControlName="userName" />
+  </label>
+
+  <label>
+    Email
+    <input formControlName="email" type="email" />
+  </label>
+
+  <label>
+    Password (min 6 chars)
+    <input type="password" formControlName="password" />
+  </label>
+
+  <button type="submit">Create Account</button>
+
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <p class="switch">
+    Already have an account?
+    <a routerLink="/login">Login here</a>
+  </p>
+</form>
